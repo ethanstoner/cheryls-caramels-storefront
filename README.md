@@ -13,7 +13,7 @@ A custom storefront for a small-batch caramel business in Oceanside, California,
 - **Exactly one order alert per sale** even when Square sends three "payment completed" events in the same second, using a claim written with the order's version number.
 - **Owner analytics dashboard in under 2 seconds** (down from 25) with sales, a conversion funnel, abandoned checkouts and product performance, excluding test orders and the owner's own visits.
 
-**TypeScript · Next.js (vinext) on Cloudflare Workers · Square APIs · Cloudflare KV, Email and Web Analytics · Tailwind CSS · Vitest · Playwright**
+**TypeScript · Next.js (vinext) on Cloudflare Workers · Square APIs · Cloudflare KV and Web Analytics · Amazon SES · Tailwind CSS · Vitest · Playwright**
 
 ## What it does
 
@@ -48,7 +48,7 @@ flowchart LR
   worker -->|catalog, inventory, orders, payment links| square[Square APIs]
   shopper -->|pays on| checkout[Square hosted checkout]
   square -->|signed webhooks| worker
-  worker -->|alerts, newsletters| email[Cloudflare Email]
+  worker -->|alerts, newsletters| email[Amazon SES]
   worker -->|visitor stats| analytics[Cloudflare Web Analytics]
   owner([Owner]) --> squareapp[Square app / Dashboard] --> square
   square --> shipstation[ShipStation labels]

@@ -19,7 +19,7 @@ flowchart LR
   worker -->|catalog + inventory on cache miss,<br/>payment links, orders| square[Square APIs]
   shopper -->|pays on| checkout[Square hosted checkout]
   square -->|signed webhooks| worker
-  worker -->|order alerts, newsletters| email[Cloudflare Email]
+  worker -->|order alerts, newsletters| email[Amazon SES]
   worker -->|visitor counts| analytics[Cloudflare Web Analytics]
   owner([Owner]) --> squareapp[Square app / Dashboard] --> square
   square --> shipstation[ShipStation labels]
@@ -33,7 +33,7 @@ flowchart LR
 | **Workers KV** | Last good catalog snapshot, newsletter list, discount codes, rate-limit and stats counters | Global and simple. One webhook invalidates the snapshot everywhere. Nothing here needs a relational database. |
 | **Square Catalog, Inventory, Checkout and Orders APIs** | Products, stock, payment links, orders | Square is already the business's system of record at its market stand. |
 | **Square webhooks** | Catalog and inventory changes mark the snapshot stale; paid orders trigger the owner's alert | Edits in Square show on the site within seconds instead of waiting for a cache timeout. |
-| **Cloudflare Email** | Order alerts, sign-in links, welcome codes, newsletters | Runs inside the Worker; no third-party mail service to pay for or secure. |
+| **Amazon SES** | Order alerts, sign-in links, welcome codes, newsletters | Moved off the shared Cloudflare Email daily cap; Cloudflare Email stays as the fallback for transactional mail. |
 | **Cloudflare Web Analytics** | Privacy-friendly visitor counts for the owner's dashboard | Cookie-free, so no consent banner, and readable through Cloudflare's GraphQL API. |
 
 Deliberately left out: a product database (Square has it), image storage (Square's CDN serves product photos), queues and Durable Objects (no long-running background work), and card handling of any kind.
