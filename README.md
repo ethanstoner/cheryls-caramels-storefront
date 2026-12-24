@@ -8,8 +8,8 @@ A custom storefront for a small-batch caramel business in Oceanside, California,
 
 ### Highlights
 
-- **26 checkout tampering attacks refused on the live site.** Fake prices, fake shipping and discount amounts, state and ZIP tricks, archived and market-only items, oversized carts and request floods were all rejected or ignored; Square always charged catalog prices and server-computed shipping.
-- **Shipping priced by the customer's ZIP code** (its USPS zone from Oceanside) and order size, calibrated against the owner's real labels: a 27-tub box to Florida is charged $31.86 against a $22.58 UPS label plus a $1.98 box. The address is locked into the Square order, so shipping can't be priced for one ZIP and sent to another.
+- **26 checkout tampering attacks refused on the live site.** Fake prices, shipping and discounts, ZIP tricks, archived items and request floods were rejected or ignored; Square always charged the real price.
+- **Shipping priced by the customer's ZIP code** (its USPS zone from Oceanside) and order size, calibrated against real carrier labels. The address is locked into the Square order, so shipping can't be priced for one ZIP and sent to another.
 - **Exactly one order alert per sale** even when Square sends three "payment completed" events in the same second, using a claim written with the order's version number.
 - **Owner analytics dashboard in under 2 seconds** (down from 25) with sales, a conversion funnel, abandoned checkouts and product performance, excluding test orders and the owner's own visits.
 

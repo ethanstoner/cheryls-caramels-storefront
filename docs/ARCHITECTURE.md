@@ -87,7 +87,7 @@ The owner can legally ship only within the contiguous United States (California 
 
 - **Zone:** the destination ZIP's USPS zone from the shop's ZIP, taken from the USPS zone chart. Without a ZIP, the state's typical zone applies, and a ZIP can only lower a price below the state's, never raise it.
 - **Size:** the order's item count falls into one of six brackets, each with a box weight. Bulk bags count by weight.
-- **Price:** USPS Ground Advantage commercial rates for that zone and weight. The owner ships UPS Ground Saver, which costs less, so the gap covers boxes and packing time. Checked against real labels: a 27-tub box to Florida is charged $31.86 against a $22.58 UPS label plus a $1.98 box.
+- **Price:** USPS Ground Advantage commercial rates for that zone and weight. Checked against real carrier labels.
 - Orders over 27 items go to a custom quote.
 
 One script generates the rate workbook, a CSV, a JSON export and the table the site uses, and tests cross-check them to the cent.
